@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About BodyScale</title>
+  <meta name="description" content="Learn more about BodyScale — a smart online BMI calculator that helps you monitor and understand your body health with accuracy and simplicity." />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-semibold text-blue-700">BodyScale</h1>
+      <nav class="space-x-4 text-sm">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="about.html" class="text-blue-600 font-medium">About</a>
+        <a href="privacy.html" class="hover:text-blue-600">Privacy</a>
+        <a href="contact.html" class="hover:text-blue-600">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-bold mb-4 text-blue-700">About BodyScale</h2>
+    <p class="text-gray-700 leading-relaxed mb-4">
+      <strong>BodyScale</strong> is a modern online platform that provides accurate and easy-to-use body measurement tools. 
+      Our goal is to help users better understand their physical health through scientifically supported calculations like the Body Mass Index (BMI).
+    </p>
+    <p class="text-gray-700 leading-relaxed mb-4">
+      With BodyScale, you can instantly calculate your BMI using either metric or imperial units, receive detailed health category results, 
+      and learn about healthy weight ranges — all in a clean, mobile-friendly interface. 
+    </p>
+    <p class="text-gray-700 leading-relaxed mb-4">
+      We aim to promote health awareness and empower users to make informed decisions about their lifestyle and well-being. 
+      BodyScale combines simplicity, precision, and accessibility to create a seamless experience for everyone.
+    </p>
+
+    <h3 class="text-xl font-semibold mt-8 mb-2 text-blue-700">Disclaimer</h3>
+    <p class="text-gray-600 text-sm leading-relaxed">
+      The information provided on BodyScale (<a href="https://bodyscale.example.com" class="text-blue-600 hover:underline">bodyscale.example.com</a>) 
+      is for general educational purposes only. It should not replace professional medical advice, diagnosis, or treatment. 
+      Always consult your physician or a qualified healthcare provider for personalized guidance.
+    </p>
+  </main>
+
+  <footer class="bg-white border-t mt-10 py-4 text-center text-sm text-gray-500">
+    <p>© <span id="year"></span> BodyScale. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

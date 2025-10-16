@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BodyScale — Smart BMI Calculator</title>
+  <meta name="description" content="BodyScale helps you calculate your Body Mass Index (BMI) instantly. Modern, fast, and mobile-friendly tool to measure your body health and ideal weight range." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    body { transition: background 0.3s, color 0.3s; }
+    .card { @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 transition-all; }
+    .btn { @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-blue-50 to-blue-100 dark:from-gray-900 dark:to-gray-800 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+  <header class="max-w-5xl mx-auto w-full p-6 flex items-center justify-between">
+    <h1 class="text-3xl font-bold tracking-tight">⚖️ BodyScale</h1>
+    <div class="flex items-center gap-4">
+      <button id="toggleTheme" class="btn bg-gray-200 dark:bg-gray-700">🌙</button>
+      <nav class="text-sm space-x-4 hidden sm:block">
+        <a href="#how" class="hover:text-blue-600">How it works</a>
+        <a href="#faq" class="hover:text-blue-600">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-6 pb-10">
+    <section class="card backdrop-blur-md">
+      <h2 class="text-xl font-semibold mb-4">Calculate Your Body Mass Index</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div>
+          <div class="flex gap-2 mb-4">
+            <button id="unitMetric" class="btn bg-blue-600 text-white">Metric</button>
+            <button id="unitImperial" class="btn bg-gray-200 dark:bg-gray-700">Imperial</button>
+          </div>
+
+          <form id="bmiForm" class="space-y-4" onsubmit="return false;">
+            <div id="metricInputs">
+              <input id="weightKg" type="number" placeholder="Weight (kg)" class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent" />
+              <input id="heightCm" type="number" placeholder="Height (cm)" class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent" />
+            </div>
+
+            <div id="imperialInputs" class="hidden">
+              <input id="weightLb" type="number" placeholder="Weight (lb)" class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent" />
+              <div class="grid grid-cols-2 gap-3">
+                <input id="heightFt" type="number" placeholder="Height (ft)" class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent" />
+                <input id="heightIn" type="number" placeholder="Height (in)" class="w-full p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent" />
+              </div>
+            </div>
+
+            <div class="flex gap-3 mt-3">
+              <button id="calculate" class="btn bg-green-600 text-white hover:bg-green-700">Calculate</button>
+              <button id="clear" class="btn bg-gray-200 dark:bg-gray-700 hover:bg-gray-300">Clear</button>
+              <span id="error" class="text-red-500 text-sm ml-auto"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="flex flex-col justify-center text-center border-l border-gray-200 dark:border-gray-700 pl-6">
+          <div class="text-gray-500 text-sm">Your BMI</div>
+          <div id="bmiValue" class="text-5xl font-extrabold mt-2">—</div>
+          <div id="bmiCategory" class="text-lg mt-2 font-medium">—</div>
+          <div id="weightRange" class="mt-3 text-sm text-gray-600 dark:text-gray-400">Healthy weight range: —</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="mt-8 card">
+      <h2 class="text-lg font-semibold">How BodyScale Works</h2>
+      <p class="mt-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">BodyScale calculates your BMI (Body Mass Index) using your weight and height. In Metric: <code>kg / (m²)</code>. In Imperial: <code>(lb / in²) × 703</code>. It also shows your healthy weight range.</p>
+    </section>
+
+    <section id="faq" class="mt-8 card">
+      <h2 class="text-lg font-semibold">FAQ</h2>
+      <div class="mt-3 text-sm space-y-3">
+        <div>
+          <strong>Q:</strong> Is BMI accurate for everyone?<br>
+          <span>A: It’s a general indicator — may be less accurate for athletes, elderly, and pregnant women.</span>
+        </div>
+        <div>
+          <strong>Q:</strong> How do I interpret it?<br>
+          <span>Below 18.5 — Underweight; 18.5–24.9 — Normal; 25–29.9 — Overweight; 30+ — Obesity.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p-6 text-sm text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-700 text-center">
+    <p>© <span id="year"></span> BodyScale — Smart BMI Calculator for a Healthier You</p>
+    <p class="mt-2"><a href="#" class="hover:text-blue-600">About</a> • <a href="#" class="hover:text-blue-600">Privacy Policy</a> • <a href="#" class="hover:text-blue-600">Contact</a></p>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const toggle = $('toggleTheme');
+    toggle.onclick = () => {
+      document.documentElement.classList.toggle('dark');
+    };
+
+    // Units
+    const metricInputs = $('metricInputs');
+    const imperialInputs = $('imperialInputs');
+    $('unitMetric').onclick = () => setUnit(true);
+    $('unitImperial').onclick = () => setUnit(false);
+
+    function setUnit(metric=true){
+      metricInputs.classList.toggle('hidden', !metric);
+      imperialInputs.classList.toggle('hidden', metric);
+    }
+
+    const weightKg = $('weightKg'), heightCm = $('heightCm'), weightLb = $('weightLb'), heightFt = $('heightFt'), heightIn = $('heightIn');
+    const bmiValue = $('bmiValue'), bmiCategory = $('bmiCategory'), weightRange = $('weightRange'), error = $('error');
+
+    $('calculate').onclick = () => {
+      error.textContent = '';
+      let bmi;
+      if(!imperialInputs.classList.contains('hidden')){
+        const w = +weightKg.value, h = +heightCm.value / 100;
+        if(!w || !h){ error.textContent='Enter valid values'; return; }
+        bmi = w / (h*h);
+        const min = 18.5*(h*h), max = 24.9*(h*h);
+        weightRange.textContent = `Healthy weight: ${min.toFixed(1)}kg - ${max.toFixed(1)}kg`;
+      } else {
+        const w = +weightLb.value, ft = +heightFt.value, inch = +heightIn.value;
+        const total = (ft*12)+inch;
+        if(!w || !ft){ error.textContent='Enter valid values'; return; }
+        bmi = (w / (total*total)) * 703;
+        const m = total*0.0254;
+        const min = (18.5*(m*m))*2.20462, max=(24.9*(m*m))*2.20462;
+        weightRange.textContent = `Healthy weight: ${min.toFixed(1)}lb - ${max.toFixed(1)}lb`;
+      }
+      bmiValue.textContent = bmi.toFixed(2);
+      bmiCategory.textContent = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Overweight' : 'Obesity';
+    };
+
+    $('clear').onclick = (e)=>{
+      e.preventDefault();
+      [weightKg,heightCm,weightLb,heightFt,heightIn].forEach(el=>el.value='');
+      bmiValue.textContent='—';
+      bmiCategory.textContent='—';
+      weightRange.textContent='Healthy weight range: —';
+      error.textContent='';
+    };
+  </script>
+</body>
+</html>
